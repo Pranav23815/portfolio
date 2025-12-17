@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yalla Pranav | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CORE VARIABLES */
+        :root {
+            --bg-color: #0b1120;
+            --card-bg: #111827;
+            --text-main: #ffffff;
+            --text-secondary: #9ca3af;
+            --accent: #3b82f6;
+            --border: #1f2937;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        /* SMOOTH SCROLLING FIX */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(11, 17, 32, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--text-main); }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--text-main); }
+
+        /* HERO SECTION */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 12rem 1rem 6rem 1rem;
+            min-height: 90vh; 
+        }
+        
+        .hero h1 { 
+            font-size: 5rem; 
+            margin-bottom: 1rem; 
+            line-height: 1.1; 
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .typewriter-text {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 3rem;
+            font-weight: 600;
+            min-height: 1.6em;
+        }
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: var(--accent);
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+        
+        /* BUTTONS */
+        .btn-container { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 3rem; flex-wrap: wrap; }
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        .btn-primary { 
+            background: var(--accent); 
+            color: white; 
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6); }
+        
+        .btn-outline { 
+            background: transparent; 
+            color: var(--text-main); 
+            border: 1px solid var(--border); 
+        }
+        .btn-outline:hover { 
+            border-color: var(--text-main); 
+            background: rgba(255,255,255,0.05); 
+        }
+
+        .social-icons a {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+        .social-icons a:hover { color: var(--text-main); transform: scale(1.1); }
+
+        /* SECTIONS */
+        section { padding: 4rem 12%; }
+        .section-title { 
+            font-size: 2.2rem; 
+            margin-bottom: 3.5rem; 
+            text-align: center; 
+            font-weight: 700;
+        }
+        .section-title span { 
+            border-bottom: 3px solid var(--accent); 
+            padding-bottom: 10px; 
+        }
+
+        /* GRIDS & CARDS */
+        .experience-grid, .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .card, .project-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+        .card:hover, .project-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .card h3, .project-card h3 { margin-bottom: 1.5rem; font-size: 1.4rem; color: var(--text-main); }
+        
+        .skill-list { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+        .skill-tag {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .project-card p { color: var(--text-secondary); margin-bottom: 2rem; }
+        .project-links a {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid var(--accent);
+        }
+
+        /* CONTACT */
+        .contact-box {
+            text-align: center;
+            background: linear-gradient(145deg, var(--card-bg), #0f1522);
+            padding: 4rem;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .email-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            font-size: 1.8rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 1rem; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3rem; }
+            section { padding: 4rem 5%; }
+            .btn-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Yalla Pranav</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="about">
+        <h1>Yalla Pranav</h1>
+        <div class="typewriter-text">
+            I am a <span id="typing-text"></span><span class="cursor">|</span>
+        </div>
+        
+        <div class="btn-container">
+            <a href="#contact" class="btn btn-primary">Contact Me</a>
+            <a href="#projects" class="btn btn-outline">View Projects</a>
+        </div>
+
+        <div class="social-icons">
+            <a href="https://linkedin.com/in/yalla-pranav-9a821a282" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/Pranav23815" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="mailto:pranavyalla2@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title"><span>Skills & Education</span></h2>
+        <div class="experience-grid">
+            <div class="card">
+                <h3>Technical Arsenal</h3>
+                <div class="skill-list">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Deep Learning</span>
+                    <span class="skill-tag">TensorFlow</span>
+                    <span class="skill-tag">NLP</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">System Design</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Education</h3>
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color:white; font-size: 1.1rem;">Woxsen University</h4>
+                    <p style="color:var(--text-secondary); font-size: 0.9rem;">B.Tech CSE (2023 - 2027)</p>
+                </div>
+                <div>
+                    <h4 style="color:white; font-size: 1.1rem;">IIT Mandi</h4>
+                    <p style="color:var(--text-secondary); font-size: 0.9rem;">Minor in Data Science & ML</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title"><span>Featured Works</span></h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>🤖 AI Waste Management Agent</h3>
+                <p>IIT Mandi Project. An intelligent agent that uses ONNX classification and Gemma LLM to guide users on waste disposal, integrated with geospatial data.</p>
+                <div class="project-links">
+                    <a href="https://github.com/Pranav23815" target="_blank">View Code <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3>📝 AI Quiz Generator</h3>
+                <p>A full-stack NLP application that instantly parses raw PDF documents and generates interactive multiple-choice quizzes for students.</p>
+                <div class="project-links">
+                    <a href="https://github.com/Pranav23815" target="_blank">View Code <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3>💼 Mini CRM System</h3>
+                <p>A streamlined customer relationship tool to manage client interactions, task logging, and sales pipelines efficiently.</p>
+                <div class="project-links">
+                    <a href="https://github.com/Pranav23815" target="_blank">View Code <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-box">
+            <h2>Let's Build Something</h2>
+            <p style="color:var(--text-secondary); margin-top:15px;">Open for SDE Internships and AI/ML opportunities.</p>
+            <a href="mailto:pranavyalla2@gmail.com" class="email-link">pranavyalla2@gmail.com</a>
+        </div>
+    </section>
+
+    <script>
+        const textElement = document.getElementById("typing-text");
+        const words = ["Software Developer", "AI/ML Engineer", "Data Scientist"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentWord = words[wordIndex];
+            if (isDeleting) {
+                textElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            if (!isDeleting && charIndex === currentWord.length) {
+                isDeleting = true;
+                setTimeout(type, 2000); 
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                setTimeout(type, 500); 
+            } else {
+                setTimeout(type, isDeleting ? 100 : 150); 
+            }
+        }
+        document.addEventListener("DOMContentLoaded", type);
+    </script>
+
+</body>
+</html>
